@@ -38,7 +38,7 @@ h3{font-size:15.5px}
 header{background:var(--ink);color:#F4F7FB;padding:14px 0;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,.08)}
 .hrow{display:flex;align-items:center;gap:12px}
 .mark{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:linear-gradient(150deg,var(--accent2),var(--accent));color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:-.02em}
-.bname{font-weight:800;font-size:14.5px;line-height:1.2}
+.bname{font-weight:800;font-size:14.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:50vw}
 .bsub{font-size:11px;color:#9FB0C6;margin-top:1px}
 .hbtns{margin-left:auto;display:flex;gap:7px}
 .hbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#EAF1FA;font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:9px;white-space:nowrap}
@@ -321,11 +321,31 @@ body{padding-bottom:74px}
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S6 9 6 13.5A6 6 0 0 0 18 13.5C18 9 12 2.7 12 2.7Z"/></svg>',
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M9.5 21v-6h5v6"/></svg>'
   ];
+  var POOL = {
+    bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>',
+    sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>',
+    battery:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4M14 10v4"/></svg>',
+    wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1 5 5L9 22H2v-7L14.7 6.3Z"/></svg>',
+    shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>',
+    drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S6 9 6 13.5A6 6 0 0 0 18 13.5C18 9 12 2.7 12 2.7Z"/></svg>',
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M9.5 21v-6h5v6"/></svg>',
+    sparkle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>',
+    building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>',
+    bug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M12 9V6M9 6l1.5 1.5M15 6l-1.5 1.5M8 13H4M20 13h-4M9 17l-2 2M15 17l2 2"/></svg>',
+    trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg>',
+    gauge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18a9 9 0 1 1 18 0"/><path d="m12 14 4-4"/></svg>'
+  };
+  var SET = {
+    water:['drop','wrench','shield','gauge','sun','home'],
+    solar:['bolt','battery','gauge','wrench','sun','shield'],
+    clean:['sparkle','building','home','bug','shield','trash']
+  };
+  var iconKeys = SET[niche] || SET.water;
   var grid = document.getElementById('svcGrid');
   var items = svc ? svc.split('|').map(function(s){ return [s.trim(), ''] ; }) : c.items;
   items.forEach(function(it, i){
     var d = document.createElement('div'); d.className = 'card';
-    d.innerHTML = '<div class="ico">' + icons[i % icons.length] + '</div>' +
+    d.innerHTML = '<div class="ico">' + (POOL[iconKeys[i % iconKeys.length]] || POOL.bolt) + '</div>' +
                   '<h3></h3><p></p>';
     d.querySelector('h3').textContent = it[0];
     d.querySelector('p').textContent = it[1] || 'Handled by our own trained team, with a written scope before work starts.';
