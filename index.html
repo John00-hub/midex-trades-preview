@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview | Midex Edits</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0B1220">
+<meta name="description" content="A working one-page website preview built by Midex Edits.">
+<style>
+:root{
+  --ink:#0B1220; --ink2:#111B2E; --ink3:#16233A;
+  --accent:#F0B429; --accent2:#FFD166; --accent-ink:#211500;
+  --paper:#F7F5F0; --paper2:#EFEBE2; --text:#1B2027; --muted:#5D6672;
+  --line:rgba(15,23,42,.12); --radius:14px;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --display:Georgia,'Times New Roman',serif;
+}
+html[data-tone="solar"]{--accent:#F2A33C;--accent2:#FFC97A;--ink:#0E1A2B;--ink2:#132440;--ink3:#1A3050}
+html[data-tone="water"]{--accent:#2E9BD6;--accent2:#7CC7ED;--ink:#08182A;--ink2:#0D2438;--ink3:#123049}
+html[data-tone="clean"]{--accent:#2FB98A;--accent2:#7FE0BE;--ink:#0A1A16;--ink2:#0F2620;--ink3:#14322A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{line-height:1.18;letter-spacing:-.015em}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,44px)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(21px,4.4vw,30px)}
+h3{font-size:15.5px}
+
+/* preview ribbon */
+.ribbon{background:var(--ink);color:#E8EEF7;font-size:11.5px;text-align:center;padding:7px 14px;letter-spacing:.02em}
+.ribbon b{color:var(--accent2)}
+
+/* header */
+header{background:var(--ink);color:#F4F7FB;padding:14px 0;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,.08)}
+.hrow{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:linear-gradient(150deg,var(--accent2),var(--accent));color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:-.02em}
+.bname{font-weight:800;font-size:14.5px;line-height:1.2}
+.bsub{font-size:11px;color:#9FB0C6;margin-top:1px}
+.hbtns{margin-left:auto;display:flex;gap:7px}
+.hbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#EAF1FA;font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:9px;white-space:nowrap}
+.hbtn.solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media(max-width:520px){.hbtn.phone{display:none}}
+
+/* hero */
+.hero{background:
+  radial-gradient(80% 60% at 15% 0%, rgba(255,255,255,.09), transparent 60%),
+  linear-gradient(160deg,var(--ink2),var(--ink));color:#F2F6FB;padding:clamp(26px,6vw,52px) 0 clamp(24px,5vw,44px)}
+.hero .eyebrow{color:var(--accent2)}
+.hero p.lede{font-size:15px;color:#B9C7D8;margin:12px 0 20px;max-width:56ch}
+.cta{display:flex;gap:9px;flex-wrap:wrap}
+.cta a{font-weight:800;font-size:13.5px;padding:13px 18px;border-radius:10px;border:1px solid transparent;text-align:center}
+.cta .wa{background:#25D366;color:#06240F;flex:1;min-width:190px}
+.cta .tel{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24);color:#F2F6FB;flex:0 1 auto}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:22px;max-width:520px}
+.trust div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px;text-align:center}
+.trust b{display:block;color:var(--accent2);font-size:15px}
+.trust span{font-size:9.6px;letter-spacing:.08em;text-transform:uppercase;color:#9FB0C6}
+
+/* sections */
+section{padding:clamp(26px,5vw,46px) 0}
+.sec-head{max-width:60ch;margin-bottom:20px}
+.sec-head p{font-size:13.6px;color:var(--muted);margin-top:8px}
+.grid{display:grid;gap:11px}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+.card h3{margin-bottom:5px}
+.card p{font-size:12.8px;color:var(--muted)}
+.card .ico{width:34px;height:34px;border-radius:9px;background:color-mix(in srgb,var(--accent) 16%,#fff);display:grid;place-items:center;margin-bottom:10px;color:var(--accent)}
+.card .ico svg{width:18px;height:18px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(min-width:700px){.gal{grid-template-columns:repeat(3,1fr)}}
+.shot{aspect-ratio:4/3;border-radius:11px;border:1px dashed rgba(15,23,42,.22);
+  background:repeating-linear-gradient(45deg,#fff,#fff 9px,#F4F1EA 9px,#F4F1EA 18px);
+  display:grid;place-items:center;text-align:center;font-size:11px;color:#8A929E;padding:8px}
+
+/* quote */
+.quote{background:linear-gradient(160deg,var(--ink2),var(--ink));color:#F2F6FB;border-radius:16px;padding:clamp(20px,4vw,32px)}
+.quote h2{color:#fff}
+.quote p{color:#B9C7D8;font-size:13.4px;margin:8px 0 16px}
+form{display:grid;gap:9px;max-width:520px}
+label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9FB0C6;font-weight:800}
+input,select,textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  color:#F2F6FB;border-radius:9px;padding:11px 12px;font-family:inherit;font-size:13.5px}
+input::placeholder,textarea::placeholder{color:#8698AE}
+button.send{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:13px;font-weight:900;font-size:13.5px;font-family:inherit;cursor:pointer}
+.hint{font-size:11px;color:#8698AE}
+
+/* footer */
+footer{background:var(--ink);color:#C7D3E1;padding:30px 0 26px;font-size:12.6px;margin-top:10px}
+footer .grid{gap:16px}
+@media(min-width:700px){footer .grid{grid-template-columns:1.3fr 1fr 1fr}}
+footer b{color:#fff;display:block;margin-bottom:5px;font-size:12.4px;letter-spacing:.1em;text-transform:uppercase}
+footer a{color:var(--accent2)}
+.fbar{border-top:1px solid rgba(255,255,255,.1);margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.4px;color:#8EA0B6}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:9px 12px;
+  background:rgba(8,14,24,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.12)}
+.sticky a{flex:1;text-align:center;font-weight:900;font-size:13px;padding:13px;border-radius:10px}
+.sticky .wa{background:#25D366;color:#06240F}
+.sticky .tel{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);flex:0 0 42%}
+body{padding-bottom:74px}
+</style>
+</head>
+<body>
+<div class="ribbon">Preview built by <b>Midex Edits</b> — this is your name on a working page. Nothing is owed to look at it.</div>
+
+<header>
+  <div class="wrap hrow">
+    <div class="mark" id="mark">MX</div>
+    <div>
+      <div class="bname" id="bname">Your Company</div>
+      <div class="bsub" id="bsub">Services &middot; Lagos</div>
+    </div>
+    <div class="hbtns">
+      <a class="hbtn phone" id="hcall" href="#">Call</a>
+      <a class="hbtn solid" id="hwa" href="#">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow" id="heroEyebrow">Water &middot; Boreholes &middot; Pumps</div>
+    <h1 id="heroTitle">Clean water, drilled and installed properly.</h1>
+    <p class="lede" id="heroLede">Survey, drilling, pump installation and maintenance for homes, estates and businesses.</p>
+    <div class="cta">
+      <a class="wa" id="waBtn" href="#">Get a quote on WhatsApp</a>
+      <a class="tel" id="telBtn" href="#">Call now</a>
+    </div>
+    <div class="trust">
+      <div><b id="t1">10+</b><span>Years trading</span></div>
+      <div><b id="t2">Lagos</b><span>Based in</span></div>
+      <div><b id="t3">24h</b><span>Quote turnaround</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What we do</div>
+      <h2 id="svcTitle">Services</h2>
+      <p id="svcSub">Every job starts with a proper assessment, a written scope and a clear price.</p>
+    </div>
+    <div class="grid three" id="svcGrid"></div>
+  </div>
+</section>
+
+<section style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Recent work</div>
+      <h2>Projects we have completed</h2>
+      <p>Your real photographs go in these frames — site photos, completed installs, before-and-after. This is the part that wins the job.</p>
+    </div>
+    <div class="gal">
+      <div class="shot">Project photo 1</div><div class="shot">Project photo 2</div><div class="shot">Project photo 3</div>
+      <div class="shot">Project photo 4</div><div class="shot">Project photo 5</div><div class="shot">Project photo 6</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="quote">
+      <div class="eyebrow" style="color:var(--accent2)">Request a quotation</div>
+      <h2>Tell us what you need</h2>
+      <p>Fill this in and it opens WhatsApp with your details already written — no forms lost in an inbox.</p>
+      <form id="qf">
+        <div><label for="qn">Your name</label><input id="qn" placeholder="e.g. Mr Adeyemi" required></div>
+        <div><label for="qs">What do you need?</label>
+          <select id="qs">
+            <option>New installation</option><option>Repair / servicing</option>
+            <option>Supply only</option><option>Site inspection</option><option>Something else</option>
+          </select>
+        </div>
+        <div><label for="qd">Short description</label><textarea id="qd" rows="3" placeholder="Location, size, and when you need it done"></textarea></div>
+        <button class="send" type="submit">Send on WhatsApp</button>
+        <div class="hint">Your details are not stored on this page — the message goes straight to the company's WhatsApp.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <b id="fname">Your Company</b>
+        <div id="faddr">Address</div>
+        <div style="margin-top:8px">Phone: <a id="fphone" href="#">—</a></div>
+        <div>WhatsApp: <a id="fwa" href="#">—</a></div>
+      </div>
+      <div>
+        <b>Working hours</b>
+        <div>Mon – Fri: 8:00 – 17:00</div>
+        <div>Saturday: 9:00 – 14:00</div>
+        <div>Sunday: closed</div>
+      </div>
+      <div>
+        <b>Coverage</b>
+        <div id="fcover">City and surrounding areas</div>
+        <div style="margin-top:8px"><a id="fmap" href="#" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></div>
+      </div>
+    </div>
+    <div class="fbar">
+      <span>&copy; <span id="yr"></span> <span id="fname2">Your Company</span>. All rights reserved.</span>
+      <span>Page built by Midex Edits</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="wa" id="swa" href="#">WhatsApp us</a>
+  <a class="tel" id="stel" href="#">Call</a>
+</div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  function g(k, d){ return (q.get(k) || d || '').trim(); }
+  var niche = g('n','water').toLowerCase();
+  var name  = g('f','Your Company');
+  var phone = g('p','').replace(/[^0-9]/g,'');
+  var city  = g('c','Lagos');
+  var addr  = g('a', city + ', Nigeria');
+  var yrs   = g('y','');
+  var staff = g('st','');
+  var svc   = g('sv','');
+
+  var tones = {water:'water', solar:'solar', clean:'clean'};
+  document.documentElement.dataset.tone = tones[niche] || 'water';
+
+  var COPY = {
+    water: {
+      eyebrow:'Boreholes · Pumps · Water treatment',
+      title:'Clean water, drilled and installed properly.',
+      lede:'Geophysical survey, borehole drilling, pump installation and treatment for homes, estates, schools and businesses — with maintenance contracts that keep the water running.',
+      svcTitle:'Borehole and water services',
+      items:[['Borehole drilling','Siting, drilling, casing and development for domestic and commercial wells.'],
+             ['Pump installation','Submersible and surface pumps sized correctly, with tanks, controls and wiring.'],
+             ['Water treatment','Filtration and treatment to bring borehole water to drinking standard.'],
+             ['Maintenance contracts','Scheduled servicing, pump repairs and emergency call-outs.'],
+             ['Surveys','Geophysical and hydrogeological survey before a naira is spent on drilling.'],
+             ['Overhead and underground tanks','Supply, fabrication and installation on a proper base.']],
+      cover:'Drilling and installation across ' + city + ' and surrounding states'
+    },
+    solar: {
+      eyebrow:'Solar · Inverters · Batteries',
+      title:'Power that stays on when the grid does not.',
+      lede:'Solar and inverter systems designed for the load you actually run — sized honestly, installed cleanly, and backed by servicing rather than stories.',
+      svcTitle:'Solar and power services',
+      items:[['Solar installation','Panels, mounting and wiring sized to your daily consumption.'],
+             ['Inverter and battery systems','Hybrid and backup systems from small homes to commercial loads.'],
+             ['System audit and sizing','A proper load audit before quoting, so you buy the right system once.'],
+             ['Servicing and battery checks','Scheduled checks, fault-finding and battery replacement.'],
+             ['Solar water pumping','Borehole and irrigation pumping without diesel.'],
+             ['CCTV and security power','Backup power for security systems that cannot go dark.']],
+      cover:'Installations across ' + city + ' and nationwide'
+    },
+    clean: {
+      eyebrow:'Cleaning · Fumigation · Facility care',
+      title:'Cleaning and pest control that passes inspection.',
+      lede:'Residential, office and industrial cleaning, fumigation and facility contracts — with trained staff, proper chemicals and documentation your client can file.',
+      svcTitle:'Cleaning and facility services',
+      items:[['Residential cleaning','Routine and deep cleaning for homes and short-let apartments.'],
+             ['Office and commercial','Daily, weekly or monthly office cleaning on a fixed contract.'],
+             ['Post-construction cleaning','Handover cleaning after building or renovation work.'],
+             ['Fumigation and pest control','Rodents, insects and bed bugs, with a warranty period.'],
+             ['Industrial and facility contracts','Long-term housekeeping for estates, hospitals and factories.'],
+             ['Waste and sanitation','Waste handling and sanitation documentation for corporate clients.']],
+      cover:'Covering ' + city + ' and surrounding areas'
+    }
+  };
+  var c = COPY[niche] || COPY.water;
+
+  document.getElementById('mark').textContent = name.replace(/[^A-Za-z ]/g,'').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]||'';}).join('').toUpperCase() || 'MX';
+  document.getElementById('bname').textContent = name;
+  document.getElementById('bname').title = name;
+  document.getElementById('bsub').textContent = c.eyebrow.split(' · ')[0] + ' · ' + city;
+  document.getElementById('heroEyebrow').textContent = c.eyebrow;
+  document.getElementById('heroTitle').textContent = name.indexOf('Your Company')>-1 ? c.title : c.title;
+  document.getElementById('heroLede').textContent = c.lede;
+  document.getElementById('svcTitle').textContent = c.svcTitle;
+  document.getElementById('t1').textContent = yrs ? yrs + '+ yrs' : 'Established';
+  document.getElementById('t2').textContent = city;
+  document.getElementById('t3').textContent = '24h';
+  document.getElementById('fname').textContent = name;
+  document.getElementById('fname2').textContent = name;
+  document.getElementById('faddr').textContent = addr;
+  document.getElementById('fcover').textContent = c.cover;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.getElementById('fmap').href = 'https://maps.google.com/?q=' + encodeURIComponent(addr);
+  document.title = name + ' | ' + c.eyebrow.split(' · ')[0] + ' in ' + city;
+
+  var tel = phone ? '+234 ' + phone.replace(/^234/,'').replace(/(\d{3})(\d{3})(\d{4}).*/,'$1 $2 $3') : 'the company line';
+  var waNum = phone ? phone : '';
+  var waBase = 'https://wa.me/' + waNum;
+
+  [['waBtn'],['hwa'],['swa'],['fwa']].forEach(function(pair){
+    var el = document.getElementById(pair[0]); if(!el) return;
+    el.href = waBase + '?text=' + encodeURIComponent('Good day, I saw your page and I would like a quote for ' + c.svcTitle.toLowerCase() + ' in ' + city + '.');
+    if(!waNum){ el.href = '#'; el.style.opacity = '.45'; }
+  });
+  [['telBtn'],['hcall'],['stel'],['fphone']].forEach(function(pair){
+    var el = document.getElementById(pair[0]); if(!el) return;
+    el.href = phone ? 'tel:+' + phone : '#';
+    el.textContent = el.id === 'fphone' ? tel : el.textContent;
+  });
+
+  var icons = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>',
+               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>',
+               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg>'];
+  var grid = document.getElementById('svcGrid');
+  var items = svc ? svc.split('|').map(function(s){ return [s.trim(), ''] ; }) : c.items;
+  items.forEach(function(it, i){
+    var d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = '<div class="ico">' + icons[i % icons.length] + '</div>' +
+                  '<h3></h3><p></p>';
+    d.querySelector('h3').textContent = it[0];
+    d.querySelector('p').textContent = it[1] || 'Handled by our own trained team, with a written scope before work starts.';
+    grid.appendChild(d);
+  });
+
+  document.getElementById('qf').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = document.getElementById('qn').value.trim();
+    var s = document.getElementById('qs').value;
+    var d = document.getElementById('qd').value.trim();
+    var msg = 'Good day ' + name + ',\n\nMy name is ' + (n || '(name)') + '.\nI need: ' + s + '.\n' + (d ? d + '\n' : '') + '\nPlease send me a quotation. Thank you.';
+    window.open(waBase + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
