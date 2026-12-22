@@ -135,7 +135,7 @@ body{padding-bottom:74px}
     <div class="trust">
       <div><b id="t1">10+</b><span>Years trading</span></div>
       <div><b id="t2">Lagos</b><span>Based in</span></div>
-      <div><b id="t3">24h</b><span>Quote turnaround</span></div>
+      <div><b id="t3">24h</b><span>Quote time</span></div>
     </div>
   </div>
 </div>
@@ -284,7 +284,7 @@ body{padding-bottom:74px}
   document.getElementById('bname').title = name;
   document.getElementById('bsub').textContent = c.eyebrow.split(' · ')[0] + ' · ' + city;
   document.getElementById('heroEyebrow').textContent = c.eyebrow;
-  document.getElementById('heroTitle').textContent = name.indexOf('Your Company')>-1 ? c.title : c.title;
+  document.getElementById('heroTitle').textContent = c.title;
   document.getElementById('heroLede').textContent = c.lede;
   document.getElementById('svcTitle').textContent = c.svcTitle;
   document.getElementById('t1').textContent = yrs ? yrs + '+ yrs' : 'Established';
@@ -313,9 +313,14 @@ body{padding-bottom:74px}
     el.textContent = el.id === 'fphone' ? tel : el.textContent;
   });
 
-  var icons = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>',
-               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>',
-               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg>'];
+  var icons = [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1 5 5L9 22H2v-7L14.7 6.3Z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S6 9 6 13.5A6 6 0 0 0 18 13.5C18 9 12 2.7 12 2.7Z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M9.5 21v-6h5v6"/></svg>'
+  ];
   var grid = document.getElementById('svcGrid');
   var items = svc ? svc.split('|').map(function(s){ return [s.trim(), ''] ; }) : c.items;
   items.forEach(function(it, i){
